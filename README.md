@@ -1,0 +1,1 @@
+ cloud-sql-proxy --port 5433 mosaic-clinicaltrails:us-central1:clinical-trial-db
