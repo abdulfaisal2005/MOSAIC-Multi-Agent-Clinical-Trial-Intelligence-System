@@ -1,6 +1,6 @@
 from datetime import datetime
 from typing import Any
-from pydantic import BaseModel , Field
+from pydantic import BaseModel 
 from config.logging_config import setup_logging
 logger = setup_logging(__name__)
 
@@ -17,11 +17,12 @@ class ParsedStudy(BaseModel):
     primary_outcome : str
     secondary_outcomes : list[str]
     start_date : str
-    completion_data : str
+    completion_date : str
     results_posted : bool
     enrollment: int
     protocol_amendments : list[dict[str,Any]]
     raw_data : dict[str,Any]
+    phase : str
     parsed_at : str
 
 
@@ -76,7 +77,7 @@ class DocumentParser:
 
             # extract the sponsor
             sponsor = (
-                sponsor_module.get("leadsponsor",{}).get("name","Unknown Sponsor")
+                sponsor_module.get("leadSponsor",{}).get("name","Unknown Sponsor")
             )
             #extract the phase
             phase = design_module.get("phases",["NA"])
@@ -104,7 +105,7 @@ class DocumentParser:
 
             # extract dates
             start_date =(
-                status_module.get("startDateStruct",{}).get("data","")
+                status_module.get("startDateStruct",{}).get("date","")
             )
 
             completion_date = (
@@ -164,7 +165,7 @@ class DocumentParser:
         Parses the whole list of raw studies in one call
         '''
         parsed =[]
-        failed=[]
+        failed=0
         for raw in raw_studies:
             study = self.parse_study(raw)
             if study:

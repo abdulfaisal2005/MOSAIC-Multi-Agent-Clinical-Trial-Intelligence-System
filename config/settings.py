@@ -7,6 +7,7 @@ class Settings(BaseSettings):
         env_file_encoding="utf-8",
         case_sensitive=False,
         extra="ignore",
+        env_ignore_empty=True
     )
 
     gemini_api_key : str = Field(
@@ -79,12 +80,12 @@ class Settings(BaseSettings):
         description="PostgreSQL database password"
     )
 
-    clinal_trials_base_url : str = Field(
-        default="https://clinaltrials.gov/api/v2",
+    clinical_trials_base_url : str = Field(
+        default="https://clinaltrials.gov",
         description="ClinicalTrials.govAPI V@ base url"
     )
 
-    clinal_trials_page_size : int = Field(
+    clinical_trials_page_size : int = Field(
         default=100,
         description="NUmber of studies to fetch per API page"
     )

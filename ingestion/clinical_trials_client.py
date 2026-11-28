@@ -13,7 +13,10 @@ from config.settings import settings
 from config.logging_config import setup_logging
 logger = setup_logging(__name__)
 
-BASE_URL = settings.clinical_trial_base_url
+
+BASE_URL = settings.clinical_trials_base_url.rstrip("/")
+if not BASE_URL.endswith("/api/v2"):
+    BASE_URL = f"{BASE_URL}/api/v2"
 PAGE_SIZE = settings.clinical_trials_page_size
 REQUEST_TIMEOUT = 30
 MAX_RETRIES = 3
@@ -154,7 +157,7 @@ class ClinicalTrialsClient:
                 f"error = {e}"
             )
 
-    def _build_Search_params(
+    def _build_search_params(
             self,
             condition : str | None,
             intervention : str | None,
@@ -186,10 +189,10 @@ class ClinicalTrialsClient:
     @retry(
         stop = stop_after_attempt(MAX_RETRIES),
         wait = wait_exponential(multiplier=1,min=1,max=8),
-        retry = retry_if_exception_type (
+        retry = retry_if_exception_type ((
             requests.exceptions.Timeout,
             requests.exceptions.ConnectionError
-        )
+        ))
     )
 
     async def _fetch_page(self,params:dict[str,Any]) -> dict[str,Any] | None :

@@ -26,10 +26,10 @@ class PubmedClient:
     2. efetch - get full details from paper IDs
     '''
 
-    def __int__(self):
+    def __init__(self):
         self._client : httpx.AsyncClient | None = None
 
-    async def _aenter__(self) -> "PubmedClient" :
+    async def __aenter__(self) -> "PubmedClient" :
         '''
         called auto when entering the "Async with" block
         creates the http async client with shared configuration
@@ -99,7 +99,7 @@ class PubmedClient:
         Step 1: esearch — find paper IDs for this NCT ID
         Step 2: efetch  — get full details for those paper IDs
         '''
-         logger.info("Fetching Pubmed papers | nct_id={nct_id}")
+         logger.info(f"Fetching Pubmed papers | nct_id={nct_id}")
          paper_ids = await self._search_paper_ids(
              nct_id=nct_id,
              max_results=max_results
