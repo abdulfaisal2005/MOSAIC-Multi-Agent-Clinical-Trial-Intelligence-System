@@ -25,10 +25,10 @@ class Settings(BaseSettings):
         description="GEMINI model used for agent reasoning"
     )
 
-    langsmith_api_key : str = Field(
-        ...,
-        description="langsmith API Key for agent tracing"
-    )
+    # langsmith_api_key : str = Field(
+    #     ...,
+    #     description="langsmith API Key for agent tracing"
+    # )
 
     langsmith_project : str = Field(
         default="clinical_traial_intelligence",

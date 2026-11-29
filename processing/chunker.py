@@ -4,12 +4,12 @@ from ingestion.document_parser import ParsedStudy , ParsedPaper
 from config.logging_config import setup_logging
 logger = setup_logging(__name__)
 
-CHUNK_SIZE = 100
+CHUNK_SIZE = 500
 OVERLAP_SIZE = 50
 
 #text chunk DATACLASS
 #every chunk produced by the CHunker is represented as a TextChunk object
-
+@dataclass
 class TextChunk:
     '''
      One chunk of text from a study or paper, ready to be embedded.
@@ -17,9 +17,9 @@ class TextChunk:
     chunk_id : str
     nct_id : str
     chunk_text : str
-    chunk_index : str
+    chunk_index : int
     source : str
-    word_count : str
+    word_count : int
 
 # chunker class
 class Chunker:
@@ -108,7 +108,7 @@ class Chunker:
          sections.append(f"NCT ID : {study.nct_id}") 
          sections.append(f"TITLE : {study.title}")
          sections.append(f"SPONSOR : {study.sponsor}")
-         sections.append(f"PAHSE : {study.phase}")
+         sections.append(f"PHASE : {study.phase}")
          sections.append(f"STATUS: {study.status}")
          if study.conditions:
              sections.append(f"CONDITIONS: {', '.join(study.conditions)}")
@@ -128,7 +128,7 @@ class Chunker:
          if study.enrollment:
              sections.append(f"ENROLLMENT : {study.enrollment} participants") 
          if study.protocol_amendments:
-             sections.append(f"PROTOCOL AMENDMENTS : {', '.join(study.protocol_amendments)}") 
+             sections.append(f"PROTOCOL AMENDMENTS : {len(study.protocol_amendments)} amendmnets filed") 
          return "\n".join(sections)
 
      #build paper text
