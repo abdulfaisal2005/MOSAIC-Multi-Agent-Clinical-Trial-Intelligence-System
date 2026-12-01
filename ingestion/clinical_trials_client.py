@@ -215,6 +215,7 @@ class ClinicalTrialsClient:
             logger.warning(
                 f"Request timed out {REQUEST_TIMEOUT}s - retrying...."
             )
+            raise
         except requests.exceptions.ConnectionError:
             logger.warning("COnnection Error - retrying....")
             raise
