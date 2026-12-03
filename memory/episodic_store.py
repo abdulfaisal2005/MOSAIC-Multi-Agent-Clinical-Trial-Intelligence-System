@@ -12,7 +12,7 @@ logger = setup_logging(__name__)
 
 class EpisodicStore:
     '''
-     Stores and retrieves agent reasoning sessions as episodes.
+    Stores and retrieves agent reasoning sessions as episodes.
     Each episode is one agent's reasoning session — what it
     investigated, what it found, and what it concluded.
     Episodes are embedded and stored so future sessions can
